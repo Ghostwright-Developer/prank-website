@@ -99,7 +99,7 @@ export function AnalyticsConsent() {
 
   return (
     <div role="region" aria-label="Analytics choice" className="fixed bottom-2 left-2 z-[95] flex max-w-[calc(100vw-1rem)] items-center gap-2 rounded-full border border-zinc-600 bg-zinc-900/95 py-1 pl-3 pr-1 text-[11px] text-zinc-200 shadow-lg backdrop-blur">
-      <span>Count my visit with Google Analytics? <Link href="/privacy" className="underline underline-offset-2 hover:text-white">Info</Link></span>
+      <span>Count my visit with Google Analytics? <Link prefetch={false} href="/privacy" className="underline underline-offset-2 hover:text-white">Info</Link></span>
       <button onClick={() => choose("granted")} className="rounded-full bg-cyan-400 px-2.5 py-1 font-semibold text-zinc-950 hover:bg-cyan-300">Yes</button>
       <button onClick={() => choose("denied")} className="rounded-full bg-zinc-700 px-2.5 py-1 font-semibold text-white hover:bg-zinc-600">No</button>
     </div>

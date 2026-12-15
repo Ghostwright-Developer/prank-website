@@ -14,7 +14,7 @@ export default function PrivacyPage() {
   return (
     <main className="cy min-h-screen bg-[#0a0a0f] text-zinc-200">
       <div className="mx-auto max-w-2xl px-5 py-10">
-        <Link href="/" className="mb-8 inline-flex items-center gap-2 text-zinc-300 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Back to Home</Link>
+        <Link prefetch={false} href="/" className="mb-8 inline-flex items-center gap-2 text-zinc-300 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Back to Home</Link>
         <h1 className="font-[family-name:var(--font-orbitron)] text-3xl font-bold text-white">Privacy</h1>
         <div className="mt-6 space-y-5 leading-relaxed">
           <p>PrankSims has no accounts, no ads and no sign-up. Prank screens run in your browser. We do not collect the text you type into prank screens, and the camera and microphone are never used. When analytics is enabled, we collect limited usage events, such as which pranks are opened, how long they are viewed, and whether sharing buttons are used.</p>

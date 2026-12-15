@@ -33,7 +33,7 @@ export default function ContactPage() {
   return (
     <main className="cy min-h-screen bg-[#0a0a0f] text-white">
       <div className="mx-auto max-w-3xl px-5 py-10">
-        <Link href="/" className="mb-8 inline-flex items-center gap-2 text-zinc-300 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Back to Home</Link>
+        <Link prefetch={false} href="/" className="mb-8 inline-flex items-center gap-2 text-zinc-300 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Back to Home</Link>
 
         <header className="mb-8">
           <h1 className="font-[family-name:var(--font-orbitron)] text-3xl font-bold md:text-4xl">Contact &amp; Suggest a Screen</h1>

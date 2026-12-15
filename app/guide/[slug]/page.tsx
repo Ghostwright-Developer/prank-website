@@ -36,9 +36,9 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
       <JsonLd data={guideJsonLd(slug)} />
       <div className="mx-auto max-w-4xl px-5 py-10">
         <nav aria-label="Breadcrumb" className="mb-8 flex flex-wrap items-center gap-2 text-sm text-zinc-400">
-          <Link href="/" className="inline-flex items-center gap-1.5 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Home</Link>
+          <Link prefetch={false} href="/" className="inline-flex items-center gap-1.5 hover:text-cyan-300"><ArrowLeft className="h-4 w-4" /> Home</Link>
           <span>/</span>
-          <Link href={categoryPath(category.slug)} className="hover:text-cyan-300">{category.shortName}</Link>
+          <Link prefetch={false} href={categoryPath(category.slug)} className="hover:text-cyan-300">{category.shortName}</Link>
           <span>/</span>
           <span className="text-zinc-200">{screen.name}</span>
         </nav>
@@ -48,7 +48,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           <p className="mt-3 text-lg leading-relaxed text-zinc-300">{screen.description}</p>
         </header>
 
-        <Link href={`/screens/${slug}`} aria-label={`Launch ${screen.name}`} className="mt-6 block max-w-xl overflow-hidden rounded-xl border border-zinc-600/70 bg-zinc-900 transition-colors hover:border-cyan-400/70">
+        <Link prefetch={false} href={`/screens/${slug}`} aria-label={`Launch ${screen.name}`} className="mt-6 block max-w-xl overflow-hidden rounded-xl border border-zinc-600/70 bg-zinc-900 transition-colors hover:border-cyan-400/70">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={asset(`/thumbs/${slug}.jpg`)} alt={`Preview of the ${screen.name} prank screen`} width={640} height={360} className="aspect-video w-full object-cover" />
         </Link>
@@ -102,7 +102,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
             <div className="grid gap-5 sm:grid-cols-3">
               {related.map((s) => <ScreenCard key={s.slug} screen={{ slug: s.slug, name: s.name, blurb: s.blurb }} />)}
             </div>
-            <p className="mt-5"><Link href={categoryPath(category.slug)} className="text-cyan-300 hover:underline">See all {category.name}</Link> · <Link href="/screens" className="text-cyan-300 hover:underline">Browse every screen</Link></p>
+            <p className="mt-5"><Link prefetch={false} href={categoryPath(category.slug)} className="text-cyan-300 hover:underline">See all {category.name}</Link> · <Link prefetch={false} href="/screens" className="text-cyan-300 hover:underline">Browse every screen</Link></p>
           </section>
         )}
 

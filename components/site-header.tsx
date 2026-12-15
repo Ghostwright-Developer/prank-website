@@ -60,7 +60,7 @@ export function SiteHeader() {
             <p className="px-3 py-3 text-sm text-zinc-400">Nothing matches. Try “windows”, “hacker” or “cat”.</p>
           ) : (
             results.map((s) => (
-              <Link key={s.slug} href={guidePath(s.slug)} onClick={() => { setQ(""); setMobile(false) }} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-zinc-800">
+              <Link prefetch={false} key={s.slug} href={guidePath(s.slug)} onClick={() => { setQ(""); setMobile(false) }} className="flex items-center justify-between gap-3 rounded-lg px-3 py-2 text-sm hover:bg-zinc-800">
                 <span className="font-medium text-white">{s.name}</span>
                 <span className="shrink-0 text-xs text-zinc-400">{getCategory(s.category).shortName}</span>
               </Link>
@@ -83,7 +83,7 @@ export function SiteHeader() {
               const c = CATEGORIES.find((x) => x.slug === slug)!
               return (
                 <li key={slug}>
-                  <Link href={categoryPath(slug)} onClick={() => { setMenu(false); setMobile(false) }} className="block rounded-md px-2 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
+                  <Link prefetch={false} href={categoryPath(slug)} onClick={() => { setMenu(false); setMobile(false) }} className="block rounded-md px-2 py-1.5 text-sm text-zinc-200 hover:bg-zinc-800 hover:text-white">
                     {c.shortName} <span className="text-xs text-zinc-500">{SCREENS.filter((s) => s.category === slug).length}</span>
                   </Link>
                 </li>
@@ -98,7 +98,7 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-[100] border-b border-zinc-700/60 bg-[#0a0a0f]/90 backdrop-blur-md">
       <div ref={box} className="mx-auto flex max-w-6xl items-center gap-3 px-4 py-2.5">
-        <Link href="/" className="shrink-0 font-[family-name:var(--font-orbitron)] text-xl font-bold tracking-tight" aria-label="PrankSims home">
+        <Link prefetch={false} href="/" className="shrink-0 font-[family-name:var(--font-orbitron)] text-xl font-bold tracking-tight" aria-label="PrankSims home">
           <span className="bg-gradient-to-r from-cyan-400 to-pink-500 bg-clip-text text-transparent">PRANK</span><span className="text-white">SIMS</span>
         </Link>
 
@@ -106,9 +106,9 @@ export function SiteHeader() {
           <button onClick={() => setMenu((v) => !v)} aria-expanded={menu} className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">
             Browse <ChevronDown className={`h-4 w-4 transition-transform ${menu ? "rotate-180" : ""}`} />
           </button>
-          <Link href="/#start" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">Start here</Link>
-          <Link href="/screens" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">All screens</Link>
-          <Link href="/#faq" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">FAQ</Link>
+          <Link prefetch={false} href="/#start" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">Start here</Link>
+          <Link prefetch={false} href="/screens" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">All screens</Link>
+          <Link prefetch={false} href="/#faq" className="rounded-lg px-3 py-2 text-sm font-semibold text-zinc-100 hover:bg-zinc-800">FAQ</Link>
         </nav>
 
         <div className="ml-auto hidden w-44 md:block xl:w-64">{searchBox}</div>
@@ -132,7 +132,7 @@ export function SiteHeader() {
           <div className="mb-4">{searchBox}</div>
           <div className="mb-4 flex gap-2">
             <button onClick={surprise} className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-lg border border-pink-400/60 bg-pink-500/15 px-3 py-2 text-sm font-semibold text-pink-100"><Shuffle className="h-4 w-4" /> Surprise me</button>
-            <Link href="/screens" onClick={() => setMobile(false)} className="inline-flex flex-1 items-center justify-center rounded-lg border border-zinc-500 bg-zinc-800 px-3 py-2 text-sm font-semibold text-white">All screens</Link>
+            <Link prefetch={false} href="/screens" onClick={() => setMobile(false)} className="inline-flex flex-1 items-center justify-center rounded-lg border border-zinc-500 bg-zinc-800 px-3 py-2 text-sm font-semibold text-white">All screens</Link>
           </div>
           {browse}
           <div className="mt-5 border-t border-zinc-700/60 pt-4 text-center">

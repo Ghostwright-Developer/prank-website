@@ -83,7 +83,7 @@ export default function Home() {
           </p>
 
           <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
-            <Link href="#start" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-7 py-3 font-semibold text-white transition-all hover:from-cyan-400 hover:to-blue-500">Start here</Link>
+            <Link prefetch={false} href="#start" className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 px-7 py-3 font-semibold text-white transition-all hover:from-cyan-400 hover:to-blue-500">Start here</Link>
             <SurpriseButton slugs={SCREENS.map((s) => s.slug)} />
           </div>
 
@@ -136,7 +136,7 @@ export default function Home() {
                       </div>
                       <div className="min-w-0">
                         <h3 className="text-lg font-semibold text-white font-[family-name:var(--font-orbitron)]">
-                          <Link href={categoryPath(slug)} className="after:absolute after:inset-0">{category.name}</Link>
+                          <Link prefetch={false} href={categoryPath(slug)} className="after:absolute after:inset-0">{category.name}</Link>
                         </h3>
                         <p className="text-xs text-zinc-400">{screensInCategory(slug).length} screens</p>
                       </div>
@@ -146,7 +146,7 @@ export default function Home() {
                       <ul className="relative z-10 mt-4 flex flex-wrap gap-2">
                         {COMEDY_SUBS.map((sub) => (
                           <li key={sub.id}>
-                            <Link href={`${categoryPath("comedy")}#${sub.id}`} className={`inline-block rounded-full border px-3 py-1 text-xs font-medium hover:bg-zinc-800 ${sub.archive ? "border-zinc-700 text-zinc-400" : "border-yellow-400/40 text-yellow-100"}`}>
+                            <Link prefetch={false} href={`${categoryPath("comedy")}#${sub.id}`} className={`inline-block rounded-full border px-3 py-1 text-xs font-medium hover:bg-zinc-800 ${sub.archive ? "border-zinc-700 text-zinc-400" : "border-yellow-400/40 text-yellow-100"}`}>
                               {sub.name} <span className="text-zinc-500">{sub.slugs.length}</span>
                             </Link>
                           </li>
@@ -163,7 +163,7 @@ export default function Home() {
         ))}
 
         <div className="mb-20 text-center">
-          <Link href="/screens" className="inline-flex items-center gap-2 rounded-xl border border-zinc-500 bg-zinc-800 px-6 py-3 font-semibold text-white hover:border-zinc-300 hover:bg-zinc-700">Search or browse all {TOTAL_SCREENS} screens →</Link>
+          <Link prefetch={false} href="/screens" className="inline-flex items-center gap-2 rounded-xl border border-zinc-500 bg-zinc-800 px-6 py-3 font-semibold text-white hover:border-zinc-300 hover:bg-zinc-700">Search or browse all {TOTAL_SCREENS} screens →</Link>
         </div>
 
         {/* How it works section */}
@@ -266,14 +266,14 @@ export default function Home() {
             {CATEGORIES.map((category) => (
               <div key={category.slug}>
                 <h3 className="mb-2 text-xs font-semibold uppercase tracking-wider text-zinc-400">
-                  <Link href={categoryPath(category.slug)} className="hover:text-cyan-400 transition-colors">
+                  <Link prefetch={false} href={categoryPath(category.slug)} className="hover:text-cyan-400 transition-colors">
                     {category.shortName}
                   </Link>
                 </h3>
                 <ul className="space-y-1">
                   {screensInCategory(category.slug).map((screen) => (
                     <li key={screen.slug}>
-                      <Link href={guidePath(screen.slug)} className="text-zinc-400 hover:text-cyan-400 transition-colors">
+                      <Link prefetch={false} href={guidePath(screen.slug)} className="text-zinc-400 hover:text-cyan-400 transition-colors">
                         {screen.name}
                       </Link>
                     </li>
@@ -290,8 +290,8 @@ export default function Home() {
               <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-400 font-mono">Q</kbd> to exit any prank.
             </p>
             <p className="mt-4 text-zinc-500">
-              <Link href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link>
-              {" · "}<Link href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy</Link>
+              <Link prefetch={false} href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link>
+              {" · "}<Link prefetch={false} href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy</Link>
               <CookieSettingsLink className="hover:text-cyan-400 transition-colors before:content-[' · ']" />
               {" · "}&copy; {new Date().getFullYear()} {SITE_NAME}
             </p>
