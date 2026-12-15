@@ -1,4 +1,5 @@
 "use client"
+import { asset } from "@/lib/assets"
 
 import { useEffect, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
@@ -65,7 +66,7 @@ export default function CameraInUse() {
               {APPS.map((a) => (
                 <div key={a.name} className={`flex items-center gap-3 rounded-lg px-3 py-2.5 ${a.hot ? "bg-[#4a1f1f] ring-1 ring-[#ff6b6b]/50" : "bg-white/[.05]"}`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={`/icons/${a.icon}.webp`} alt="" width={30} height={30} className="h-[30px] w-[30px] object-contain" />
+                  <img src={asset(`/icons/${a.icon}.webp`)} alt="" width={30} height={30} className="h-[30px] w-[30px] object-contain" />
                   <div className="min-w-0 flex-1"><p className="truncate text-[14px] font-medium">{a.name}</p>{a.path && <p className="truncate text-[11px] text-white/45">{a.path}</p>}</div>
                   <p className={`shrink-0 text-[12px] ${a.hot ? "font-semibold text-[#ff8a8a]" : "text-white/50"}`}>{a.when}</p>
                 </div>
@@ -79,7 +80,7 @@ export default function CameraInUse() {
       {step >= 1 && (
         <div className="absolute bottom-[62px] right-3 z-[4] flex w-[min(360px,calc(100%-1.5rem))] items-start gap-3 rounded-lg border border-white/10 bg-[#2b2b2b]/95 p-3.5 text-white shadow-2xl [animation:ci-in_.35s_ease]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/camera.webp" alt="" width={34} height={34} className="h-[34px] w-[34px] object-contain" />
+          <img src={asset("/icons/camera.webp")} alt="" width={34} height={34} className="h-[34px] w-[34px] object-contain" />
           <div className="text-[13px]"><p className="font-semibold">{step >= 2 ? "Camera access granted" : "Camera"}</p><p className="text-white/75">{step >= 2 ? "Unknown application was given access to your camera." : "An app is using your camera."}</p><p className="mt-0.5 text-[11px] text-white/45">just now</p></div>
         </div>
       )}

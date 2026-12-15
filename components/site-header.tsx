@@ -7,6 +7,7 @@ import { ChevronDown, Menu, Search, Shuffle, X } from "lucide-react"
 import { CATEGORIES, FAMILIES, SCREENS, TOTAL_SCREENS, categoryPath, getCategory, guidePath } from "@/lib/screens"
 import { SiteShareButton } from "@/components/share-sheet"
 import { SupportLink } from "@/components/support-button"
+import { SITE, trackPrank } from "@/lib/track"
 import "@/components/cyber.css"
 
 /** Sticky site header: logo, a Browse menu grouped into families, instant search, Surprise me. */
@@ -31,7 +32,17 @@ export function SiteHeader() {
     return SCREENS.filter((s) => `${s.name} ${s.blurb} ${s.keywords.join(" ")}`.toLowerCase().includes(n)).slice(0, 8)
   }, [q])
 
-  const surprise = () => router.push(`/screens/${SCREENS[Math.floor(Math.random() * SCREENS.length)].slug}`)
+  // A search that finds nothing is a request for a screen we do not have. Only short, harmless terms are
+  // sent (nothing with an @, a link or a long number), and only after the visitor stops typing.
+  useEffect(() => {
+    const n = q.trim().toLowerCase()
+    if (n.length < 3 || n.length > 30 || results.length > 0) return
+    if (/[@:/]|\d{4,}|https?/.test(n)) return
+    const id = setTimeout(() => trackPrank("search_miss", { prank_name: SITE, search_term: n }), 1500)
+    return () => clearTimeout(id)
+  }, [q, results.length])
+
+  const surprise = () => { trackPrank("surprise_click", { prank_name: SITE, placement: "header" }); router.push(`/screens/${SCREENS[Math.floor(Math.random() * SCREENS.length)].slug}`) }
 
   const searchBox = (
     <div className="relative w-full">
@@ -104,7 +115,7 @@ export function SiteHeader() {
         <button onClick={surprise} className="hidden items-center gap-1.5 rounded-lg border border-pink-400/60 bg-pink-500/15 px-3 py-2 text-sm font-semibold text-pink-100 hover:bg-pink-500/30 md:inline-flex"><Shuffle className="h-4 w-4" /> Surprise</button>
         <SiteShareButton className="hidden rounded-lg border border-zinc-500 bg-zinc-800 px-3 py-2 text-sm font-semibold text-white hover:border-zinc-300 2xl:inline-flex" />
 
-        <SupportLink size="sm" label="Support" className="max-md:hidden" />
+        <SupportLink size="sm" label="Support" className="max-md:hidden" placement="header" />
 
         <button onClick={() => setMobile((v) => !v)} aria-label={mobile ? "Close menu" : "Open menu"} className="ml-auto rounded-lg border border-zinc-600 p-2 text-white md:hidden">
           {mobile ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -126,7 +137,7 @@ export function SiteHeader() {
           {browse}
           <div className="mt-5 border-t border-zinc-700/60 pt-4 text-center">
             <p className="mb-2 text-sm text-zinc-300">Enjoyed the chaos? Help keep PrankSims free and ad-free.</p>
-            <SupportLink />
+            <SupportLink placement="mobile_menu" />
           </div>
         </div>
       )}

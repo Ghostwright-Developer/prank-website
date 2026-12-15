@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
 import { sfx } from "@/lib/sfx"
+import { trackPrank } from "@/lib/track"
 
 const pad = (n: number) => String(n).padStart(2, "0")
 const oct = () => Math.floor(Math.random() * 223) + 1
@@ -27,16 +28,17 @@ export default function WebcamLive() {
     let dead = false
     ;(async () => {
       try {
-        if (!navigator.mediaDevices?.getUserMedia) throw new Error("unsupported")
+        if (!navigator.mediaDevices?.getUserMedia) { trackPrank("prank_permission", { prank_name: "webcam-live", permission: "camera", result: "unsupported" }); throw new Error("unsupported") }
         const st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: "user" }, audio: false })
         if (dead) { st.getTracks().forEach((t) => t.stop()); return }
         stream.current = st
         holdUntil.current = Date.now() + 4000
         if (video.current) { video.current.srcObject = st; void video.current.play().catch(() => {}) }
         setState("live"); sfx.click()
+        trackPrank("prank_permission", { prank_name: "webcam-live", permission: "camera", result: "granted" })
       } catch {
         holdUntil.current = Date.now() + 4000
-        if (!dead) setState("denied")
+        if (!dead) { setState("denied"); trackPrank("prank_permission", { prank_name: "webcam-live", permission: "camera", result: "denied" }) }
       }
     })()
     return () => { dead = true; stream.current?.getTracks().forEach((t) => t.stop()) }

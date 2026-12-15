@@ -12,12 +12,23 @@
  *   prank_share_attempt  opened a share route such as WhatsApp (share_method). A click is not proof it was sent.
  *   prank_link_copy      link or hidden link copied (share_method)
  *   prank_error          a screen crashed (error_code = error name only)
+ *   prank_env            3 s into a prank: fullscreen yes/no, audio allowed yes/no, touch device yes/no
+ *   prank_permission     a screen asked for the camera: permission + result (granted, denied, unsupported)
+ *   prank_milestone      a screen reached a stage worth counting (milestone), e.g. Focus acts
+ *   prank_launch_click   Launch pressed on a card or guide page (launch_source)
+ *   prank_setup_start    "Set up on this device" started (delay_s)
+ *   support_click        the Ko-fi button was clicked (placement). prank_name is "pranksims_site".
+ *   support_popup        the support popup was shown or dismissed (result)
+ *   search_miss          a header search found nothing (search_term, only a short harmless term)
+ *   surprise_click       "Surprise me" pressed (placement)
  * prank_name is the screen slug exactly as in the URL (e.g. minecraft-update).
  */
 
 export type PrankAction =
   | "prank_start" | "prank_engaged" | "prank_exit" | "prank_next"
   | "prank_share_attempt" | "prank_link_copy" | "prank_error"
+  | "prank_env" | "prank_permission" | "prank_milestone" | "prank_launch_click" | "prank_setup_start"
+  | "support_click" | "support_popup" | "search_miss" | "surprise_click"
 
 export interface PrankDetails {
   prank_name: string
@@ -25,7 +36,21 @@ export interface PrankDetails {
   share_method?: string
   duration_s?: number
   error_code?: string
+  exit_method?: "esc" | "q" | "fullscreen" | "button"
+  placement?: string
+  result?: string
+  permission?: string
+  milestone?: string
+  launch_source?: string
+  search_term?: string
+  fullscreen?: "yes" | "no"
+  audio_unlocked?: "yes" | "no"
+  touch?: "yes" | "no"
+  delay_s?: number
 }
+
+/** Events that are about the site itself, not one prank. */
+export const SITE = "pranksims_site"
 
 declare global {
   interface Window {

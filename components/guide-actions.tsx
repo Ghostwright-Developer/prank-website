@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { Send, Play, SlidersHorizontal } from "lucide-react"
 import { ShareSheet } from "@/components/share-sheet"
 import { SetupDialog } from "@/components/setup-dialog"
+import { trackPrank } from "@/lib/track"
 
 type Fs = HTMLElement & { webkitRequestFullscreen?: () => void }
 
@@ -20,6 +21,7 @@ export function GuideActions({ slug, name, blurb }: { slug: string; name: string
   const [linkBar, setLinkBar] = useState(false)
 
   const launch = () => {
+    trackPrank("prank_launch_click", { prank_name: slug, launch_source: "guide" })
     const el = document.documentElement as Fs
     try {
       const p = el.requestFullscreen?.() as Promise<void> | undefined

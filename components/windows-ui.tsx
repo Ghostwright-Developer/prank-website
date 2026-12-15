@@ -1,4 +1,5 @@
 "use client"
+import { asset } from "@/lib/assets"
 
 import { Clock } from "@/components/clock"
 import { Win10Logo } from "@/components/prank-kit"
@@ -135,7 +136,7 @@ export function Win11Wallpaper({ dark = false, variant }: { dark?: boolean; vari
   const v = variant ?? (dark ? "dark" : "light")
   return (
     // eslint-disable-next-line @next/next/no-img-element
-    <img src={`/art/wp-${v}.jpg`} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" style={{ background: v.startsWith("dark") ? "#04122e" : "#a9c6e6" }} />
+    <img src={asset(`/art/wp-${v}.jpg`)} alt="" draggable={false} className="pointer-events-none absolute inset-0 h-full w-full select-none object-cover" style={{ background: v.startsWith("dark") ? "#04122e" : "#a9c6e6" }} />
   )
 }
 
@@ -238,7 +239,7 @@ export function Win10Taskbar({ tasks = [] as string[] }: { tasks?: string[] }) {
       <div className="flex items-center">
         {["edge", "explorer", "store", "chrome"].map((n) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <span key={n} className="grid h-full w-[46px] place-items-center"><img src={`/icons/${n}.webp`} alt="" width={22} height={22} draggable={false} className="h-[22px] w-[22px] object-contain" /></span>
+          <span key={n} className="grid h-full w-[46px] place-items-center"><img src={asset(`/icons/${n}.webp`)} alt="" width={22} height={22} draggable={false} className="h-[22px] w-[22px] object-contain" /></span>
         ))}
         {tasks.map((t) => (
           <span key={t} className="grid h-full max-w-[170px] place-items-center truncate border-b-2 border-[#76b9ed] bg-white/15 px-3 text-[12px]">{t}</span>
@@ -259,13 +260,13 @@ export function Win11Taskbar({ tasks = [] as string[], dark = true, apps = ["exp
     <div className={`absolute inset-x-0 bottom-0 z-[3] flex h-[48px] items-center justify-center font-segoe backdrop-blur-xl ${dark ? "bg-[#1c1c1c]/85 text-white" : "bg-[#f3f3f3]/85 text-black"} border-t ${dark ? "border-white/10" : "border-black/10"}`}>
       <div className="flex items-center gap-1">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <span className="grid h-9 w-9 place-items-center rounded hover:bg-white/10"><img src="/icons/windows.webp" alt="" width={24} height={24} draggable={false} className="h-6 w-6 object-contain" /></span>
+        <span className="grid h-9 w-9 place-items-center rounded hover:bg-white/10"><img src={asset("/icons/windows.webp")} alt="" width={24} height={24} draggable={false} className="h-6 w-6 object-contain" /></span>
         <span className={`mx-1 hidden h-8 w-[150px] items-center gap-2 rounded-full px-3 text-[12px] sm:flex ${dark ? "bg-white/10 text-white/80" : "bg-white/80 text-black/70"}`}>
           <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="6.5" cy="6.5" r="4.5" /><path d="M10 10l4.5 4.5" strokeLinecap="round" /></svg>Search
         </span>
         {apps.map((n) => (
           // eslint-disable-next-line @next/next/no-img-element
-          <span key={n} className="grid h-9 w-9 place-items-center rounded hover:bg-white/10"><img src={`/icons/${n}.webp`} alt="" width={24} height={24} draggable={false} className="h-6 w-6 object-contain" /></span>
+          <span key={n} className="grid h-9 w-9 place-items-center rounded hover:bg-white/10"><img src={asset(`/icons/${n}.webp`)} alt="" width={24} height={24} draggable={false} className="h-6 w-6 object-contain" /></span>
         ))}
         {tasks.map((t) => (
           <span key={t} className="grid h-9 place-items-center rounded border-b-2 border-[#4cc2ff] bg-white/10 px-3 text-[12px]">{t}</span>
@@ -273,7 +274,7 @@ export function Win11Taskbar({ tasks = [] as string[], dark = true, apps = ["exp
       </div>
       <div className="absolute right-3 flex items-center gap-3 text-[12px] leading-tight">
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/icons/wifi.webp" alt="" width={18} height={18} draggable={false} className="hidden h-[18px] w-[18px] object-contain sm:block" />
+        <img src={asset("/icons/wifi.webp")} alt="" width={18} height={18} draggable={false} className="hidden h-[18px] w-[18px] object-contain sm:block" />
         <span className="text-right"><Clock className="block" options={{ hour: "numeric", minute: "2-digit" }} /><Clock kind="date" options={{ month: "short", day: "numeric", year: "numeric" }} className="block" /></span>
       </div>
     </div>
@@ -290,7 +291,7 @@ export function DesktopIcon({ kind, label, shadow = true, className = "", icon }
   return (
     <div className={`flex w-[76px] cursor-default flex-col items-center gap-1 p-1 text-center hover:bg-white/15 ${className}`}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={`/icons/${icon ?? REAL_ICON[kind]}.webp`} alt="" width={44} height={44} draggable={false} className="h-11 w-11 select-none object-contain" style={{ filter: "drop-shadow(0 2px 2px rgba(0,0,0,.4))" }} />
+      <img src={asset(`/icons/${icon ?? REAL_ICON[kind]}.webp`)} alt="" width={44} height={44} draggable={false} className="h-11 w-11 select-none object-contain" style={{ filter: "drop-shadow(0 2px 2px rgba(0,0,0,.4))" }} />
       <span className={`w-full break-words text-[12px] leading-tight text-white ${shadow ? "[text-shadow:1px_1px_2px_rgba(0,0,0,.9)]" : ""}`}>{label}</span>
     </div>
   )

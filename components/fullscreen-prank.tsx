@@ -1,7 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef } from "react"
-import { trackPrank } from "@/lib/track"
+import { trackPrank, type PrankDetails } from "@/lib/track"
 import { useRouter } from "next/navigation"
 import { startLoop, unlockAudio, type LoopName } from "@/lib/sfx"
 import { keepAwake } from "@/lib/keepawake"
@@ -79,14 +79,14 @@ export function FullscreenPrank({
    * overlapping triggers (e.g. exiting fullscreen fires `fullscreenchange`
    * after we already started leaving) only navigate once.
    */
-  const exitPrank = useCallback(() => {
+  const exitPrank = useCallback((method: PrankDetails["exit_method"] = "fullscreen") => {
     if (exitingRef.current) return
     exitingRef.current = true
     const exitedSlug = location.pathname.split("/")[2]
     window.clearInterval(engagedTimerRef.current)
     if (exitedSlug && startedAtRef.current) {
       const secs = Math.round((Date.now() - startedAtRef.current) / 1000)
-      trackPrank("prank_exit", { prank_name: exitedSlug, duration_s: Math.min(secs, 3600) })
+      trackPrank("prank_exit", { prank_name: exitedSlug, duration_s: Math.min(secs, 3600), exit_method: method })
     }
     try {
       const em = exitMessageRef.current
@@ -108,6 +108,18 @@ export function FullscreenPrank({
       const s = location.pathname.split("/")[2]
       if (s) {
         trackPrank("prank_start", { prank_name: s })
+        // What the viewer's device actually allowed: this is what explains pranks that "do nothing".
+        window.setTimeout(() => {
+          if (location.pathname.split("/")[2] !== s) return
+          try {
+            trackPrank("prank_env", {
+              prank_name: s,
+              fullscreen: getFullscreenElement() ? "yes" : "no",
+              audio_unlocked: (navigator as Navigator & { userActivation?: { hasBeenActive: boolean } }).userActivation?.hasBeenActive ? "yes" : "no",
+              touch: window.matchMedia("(pointer: coarse)").matches ? "yes" : "no",
+            })
+          } catch { /* optional */ }
+        }, 3000)
         // Engagement milestone: 10 seconds with this prank on screen AND the tab visible.
         let visibleSecs = 0
         engagedTimerRef.current = window.setInterval(() => {
@@ -146,7 +158,7 @@ export function FullscreenPrank({
     }
 
     const onKeyDown = (e: KeyboardEvent) => {
-      if (isExitKey(e)) exitPrank()
+      if (isExitKey(e)) exitPrank(e.key === "Escape" ? "esc" : "q")
     }
 
     // When fullscreen was active and is then left by any means (Esc, which many
@@ -160,7 +172,7 @@ export function FullscreenPrank({
         // A permission prompt can knock the page out of fullscreen: stay on the prank, and
         // go fullscreen again on the next click.
         if (holdRef.current?.()) { wasFullscreen = false; return }
-        exitPrank()
+        exitPrank("fullscreen")
       }
     }
 

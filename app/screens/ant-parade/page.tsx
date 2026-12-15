@@ -1,4 +1,5 @@
 "use client"
+import { asset } from "@/lib/assets"
 
 import { useEffect, useRef } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
@@ -30,7 +31,7 @@ interface Task { home: { x: number; y: number }; pos: { x: number; y: number }; 
 /** A real ant photo at roughly real size (~7 mm, about 30 CSS pixels long). Faces "up"; we rotate it to its heading. */
 function AntSvg() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/art/ant.webp" width={21} height={30} alt="" draggable={false} className="block h-[30px] w-[21px] select-none" />
+  return <img src={asset("/art/ant.webp")} width={21} height={30} alt="" draggable={false} className="block h-[30px] w-[21px] select-none" />
 }
 
 export default function AntParade() {

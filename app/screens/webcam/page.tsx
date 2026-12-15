@@ -1,4 +1,5 @@
 "use client"
+import { asset } from "@/lib/assets"
 
 import { useEffect, useRef, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
@@ -156,7 +157,7 @@ export default function WebcamScreen() {
       {toast && (
         <div className="absolute right-4 top-4 z-20 flex w-[min(340px,calc(100%-2rem))] items-start gap-3 rounded-lg border border-white/15 bg-[#2b2b2b] p-3.5 font-sans text-white shadow-2xl [animation:wc-in_.35s_ease]">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/icons/camera.webp" alt="" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
+          <img src={asset("/icons/camera.webp")} alt="" width={36} height={36} className="h-9 w-9 shrink-0 object-contain" />
           <div className="min-w-0 text-[13px]"><p className="font-semibold">Camera</p><p className="text-white/75">An unknown app is using your camera.</p><p className="mt-0.5 text-[11px] text-white/45">just now</p></div>
         </div>
       )}

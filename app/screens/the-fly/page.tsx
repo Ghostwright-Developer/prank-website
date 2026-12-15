@@ -1,4 +1,5 @@
 "use client"
+import { asset } from "@/lib/assets"
 
 import { useEffect, useRef, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
@@ -16,7 +17,7 @@ interface Fly {
 /** A real house fly, shown at about real size (~7 mm: roughly 30 CSS pixels on a normal screen). */
 function FlySvg() {
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src="/art/fly.webp" width={27} height={30} alt="" draggable={false} className="block h-[30px] w-[27px] select-none" />
+  return <img src={asset("/art/fly.webp")} width={27} height={30} alt="" draggable={false} className="block h-[30px] w-[27px] select-none" />
 }
 
 const ease = (u: number) => (u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2)

@@ -1,10 +1,11 @@
+import { asset } from "@/lib/assets"
 import Link from "next/link"
 import { notFound } from "next/navigation"
 import { ArrowLeft } from "lucide-react"
 import { GuideActions } from "@/components/guide-actions"
 import { JsonLd } from "@/components/json-ld"
 import { ScreenCard } from "@/components/screen-card"
-import { SupportButton } from "@/components/support-button"
+import { SupportCard } from "@/components/support-button"
 import { GUIDES } from "@/lib/guides"
 import { guideJsonLd } from "@/lib/jsonld"
 import { guideFaq, guideMetadata } from "@/lib/seo"
@@ -49,10 +50,11 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
 
         <Link href={`/screens/${slug}`} aria-label={`Launch ${screen.name}`} className="mt-6 block max-w-xl overflow-hidden rounded-xl border border-zinc-600/70 bg-zinc-900 transition-colors hover:border-cyan-400/70">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={`/thumbs/${slug}.jpg`} alt={`Preview of the ${screen.name} prank screen`} width={640} height={360} className="aspect-video w-full object-cover" />
+          <img src={asset(`/thumbs/${slug}.jpg`)} alt={`Preview of the ${screen.name} prank screen`} width={640} height={360} className="aspect-video w-full object-cover" />
         </Link>
 
         <div className="mt-6"><GuideActions slug={slug} name={screen.name} blurb={screen.blurb} /></div>
+        <SupportCard variant="slim" className="mt-5" placement="guide_top" />
         <p className="mt-3 text-sm text-zinc-400">
           Press <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-200">Esc</kbd> or <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 font-mono text-zinc-200">Q</kbd> at any time to exit. Free, no download, nothing on the computer changes.
         </p>
@@ -104,7 +106,7 @@ export default async function GuidePage({ params }: { params: Promise<{ slug: st
           </section>
         )}
 
-        <SupportButton className="mb-4 mt-14 border-t border-zinc-800/50 pt-10" />
+        <SupportCard className="mb-4 mt-14" placement="guide_page" />
       </div>
     </main>
   )

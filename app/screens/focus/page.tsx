@@ -6,6 +6,7 @@ import { FullscreenPrank } from "@/components/fullscreen-prank"
 import { unlockAudio } from "@/lib/sfx"
 import { playVoice, playSfx, preloadSfx, preloadVoices, stopAllAudio, type VoiceName } from "@/lib/fx"
 import { allClockPieces, clockSequence, timeLabel, type ClockKind } from "@/lib/clock-words"
+import { trackPrank } from "@/lib/track"
 import { ALL_LINES, BRENDA, CHEER, CLOCK, COACH, GARY, TYLER, WIFI, type L } from "./lines"
 
 /* ───────────── Cast ───────────── */
@@ -32,6 +33,9 @@ const HORN: Record<Horn, { n: string; g: number }> = {
   train: { n: "train", g: 0.4 },
   fanfare: { n: "fanfare", g: 0.7 },
 }
+
+/** Session seconds at which each act begins (reported to analytics as milestones). */
+const ACT_MARKS: [number, string][] = [[0, "act1_this_is_fine"], [90, "act2_wait"], [210, "act3_everyone_please"], [360, "act4_great_work"], [430, "session_complete"]]
 
 const ACH = [
   { id: "open", name: "Opened the App", tier: "Bronze", tone: "#b4783a" },
@@ -298,6 +302,7 @@ export default function FocusScreen() {
         s.t += 0.25
         s.chaos = s.t >= 210 && s.t < 360
         for (const ev of timelineRef.current) if (s.t >= ev.at && !s.fired.has(ev.at)) { s.fired.add(ev.at); ev.run() }
+        for (const [at, name] of ACT_MARKS) if (s.t >= at && !s.fired.has(10000 + at)) { s.fired.add(10000 + at); trackPrank("prank_milestone", { prank_name: "focus", milestone: name }) }
         setT(s.t)
       }
     }, 250)

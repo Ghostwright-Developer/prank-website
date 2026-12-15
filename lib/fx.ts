@@ -1,3 +1,4 @@
+import { asset } from "@/lib/assets"
 /**
  * Extra synthesized sounds + speech for the comedy screens. No audio files.
  * Everything is silent until the viewer's first click / key press / tap
@@ -81,7 +82,7 @@ function loadSfx(name: string): Promise<AudioBuffer | null> {
       const ctx = audioCtx()
       if (!ctx) { sfxCache.delete(name); return null }
       try {
-        const r = await fetch(`/sfx/${name}.mp3`)
+        const r = await fetch(asset(`/sfx/${name}.mp3`))
         if (!r.ok) return null
         return await ctx.decodeAudioData(await r.arrayBuffer())
       } catch { return null }
@@ -312,7 +313,7 @@ function loadClip(id: string): Promise<AudioBuffer | null> {
       const ctx = audioCtx()
       if (!ctx) { clipCache.delete(id); return null }
       try {
-        const r = await fetch(`/voice/${id}.mp3`)
+        const r = await fetch(asset(`/voice/${id}.mp3`))
         if (!r.ok) return null
         return await ctx.decodeAudioData(await r.arrayBuffer())
       } catch { return null }

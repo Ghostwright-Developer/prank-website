@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react"
 import { createPortal } from "react-dom"
+import { trackPrank } from "@/lib/track"
 import { useRouter } from "next/navigation"
 import { LinkCopier } from "@/components/link-copier"
 import { unlockAudio } from "@/lib/sfx"
@@ -64,6 +65,7 @@ export function SetupDialog({ slug, name, blurb, onClose }: Props) {
       if (r && typeof (r as Promise<void>).catch === "function") (r as Promise<void>).catch(() => {})
     } catch { /* unsupported */ }
     if (sound) unlockAudio()
+    trackPrank("prank_setup_start", { prank_name: slug, delay_s: delay })
     if (delay === 0) {
       router.push(path())
       return
