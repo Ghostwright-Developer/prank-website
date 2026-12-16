@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
-import { useBlink, useRevealedLines } from "@/components/prank-kit"
+import { DRILL_EXIT, useBlink, useCustomText, useRevealedLines } from "@/components/prank-kit"
 
 const KEY_LINES = [
   "Sk2vYm7QxNf0pLw3aHt9cRu5eZb8dGjKo1iXyV4nMqTs6WrJhC2lP0zF",
@@ -13,6 +13,7 @@ const KEY_LINES = [
 
 // The boot-time note shown by Bad Rabbit's dispci.exe disk locker (black screen, red text).
 export default function BadRabbitScreen() {
+  const custom = useCustomText()
   const [stage, setStage] = useState<"boot" | "note">("boot")
   const caret = useBlink(500)
   const { visible: boot, done } = useRevealedLines(
@@ -37,7 +38,7 @@ export default function BadRabbitScreen() {
   }, [done, stage])
 
   return (
-    <FullscreenPrank exitMessage="DISK RESTORED - IT WAS A PRANK!" className="cursor-none bg-black font-dos text-[24px] leading-[1.2]">
+    <FullscreenPrank exitMessage={custom.drill ? DRILL_EXIT : "DISK RESTORED - IT WAS A PRANK!"} className="cursor-none bg-black font-dos text-[24px] leading-[1.2]">
       {stage === "boot" ? (
         <div className="h-full w-full p-8 text-[#c0c0c0]">
           {boot.map((l, i) => <div key={i}>{l || " "}</div>)}
@@ -46,6 +47,7 @@ export default function BadRabbitScreen() {
       ) : (
         <div className="h-full w-full overflow-hidden p-10 text-[#e01010]">
           <p className="mb-6">Oops! Your files have been encrypted.</p>
+          {custom.text && <p className="mb-6">{custom.text}</p>}
           <p className="mb-6">
             If you see this text, your files are no longer accessible, because they have been encrypted. Perhaps you
             are busy looking for a way to recover your files, but don&apos;t waste your time. Nobody can recover your

@@ -150,3 +150,29 @@ export function AppleLogo({ size = 80, color = "#000" }: { size?: number; color?
     </svg>
   )
 }
+
+/** Keeps a custom message short and plain. No links, emails or long numbers, so the screens can't be turned into a scam page. */
+export function cleanCustomText(raw: string | null | undefined): string {
+  if (!raw) return ""
+  const t = raw.replace(/[\u0000-\u001f\u007f<>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 60)
+  if (/\d{5,}|\d[\d\s().-]{8,}\d|https?:|www\.|@|\b[a-z0-9-]+\.(com|net|org|io|co|app|xyz|ru|info)\b/i.test(t)) return ""
+  return t
+}
+
+/**
+ * Reads ?t=message (a custom line some screens show) and ?drill=1 (a security-awareness drill, which changes the ending)
+ * from the address. Read after mount so server and browser markup match.
+ */
+export function useCustomText(): { text: string; drill: boolean } {
+  const [v, setV] = useState({ text: "", drill: false })
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search)
+    setV({ text: cleanCustomText(q.get("t")), drill: q.get("drill") === "1" })
+  }, [])
+  return v
+}
+
+export const DRILL_EXIT = "THIS WAS A SECURITY AWARENESS DRILL - NOTHING WAS ENCRYPTED"
+
+/** Screens that accept a custom message (?t=). */
+export const CUSTOM_TEXT_SCREENS = ["ransom-note", "jigsaw", "wannacry", "bad-rabbit"]

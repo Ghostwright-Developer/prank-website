@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
-import { formatDuration, useBlink, useCountdown } from "@/components/prank-kit"
+import { DRILL_EXIT, formatDuration, useBlink, useCountdown, useCustomText } from "@/components/prank-kit"
 
 // Jigsaw-style note: a countdown, and a file is "deleted" every time it hits zero.
 const START = 60 * 60
@@ -14,6 +14,7 @@ const FILES = [
 
 export default function JigsawScreen() {
   const left = useCountdown(START)
+  const custom = useCustomText()
   const caret = useBlink(500)
   const [deleted, setDeleted] = useState(0)
   const [flash, setFlash] = useState(false)
@@ -29,9 +30,10 @@ export default function JigsawScreen() {
   }, [])
 
   return (
-    <FullscreenPrank sound="pulse" exitMessage="NOTHING WAS DELETED - IT WAS A PRANK!" className={`cursor-none font-mono ${flash ? "bg-[#2a0000]" : "bg-black"}`}>
+    <FullscreenPrank sound="pulse" exitMessage={custom.drill ? DRILL_EXIT : "NOTHING WAS DELETED - IT WAS A PRANK!"} className={`cursor-none font-mono ${flash ? "bg-[#2a0000]" : "bg-black"}`}>
       <div className="flex h-full w-full flex-col items-center justify-center gap-6 p-8 text-center text-[#ff3030]">
         <p className="text-3xl font-bold md:text-5xl">YOUR FILES ARE BEING DELETED</p>
+        {custom.text && <p className="text-xl font-bold text-[#ff9090] md:text-2xl">{custom.text}</p>}
         <p className="max-w-2xl text-lg text-[#ff9090]">Every hour a file is permanently removed. After 24 hours all of them are gone for good. The only way to stop it is to pay.</p>
         <p className="text-6xl font-bold tabular-nums md:text-8xl">{formatDuration(left)}</p>
         <p className="text-lg">Next file deleted when the clock reaches zero.</p>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import { FullscreenPrank } from "@/components/fullscreen-prank"
 import { Clock } from "@/components/clock"
-import { formatDuration, useCountdown } from "@/components/prank-kit"
+import { DRILL_EXIT, formatDuration, useCountdown, useCustomText } from "@/components/prank-kit"
 
 // Fabricated address in valid Bitcoin format: nothing here can receive funds.
 const BTC_ADDRESS = "15zLQ8nqFeWwQ5pR3sKuV4yDmoX7TgJHcb"
@@ -18,6 +18,7 @@ export default function WannaCryScreen() {
   const lost = useCountdown(7 * DAY - 14)
   const [dates, setDates] = useState<{ raise: string; lost: string } | null>(null)
   const [copied, setCopied] = useState(false)
+  const custom = useCustomText()
 
   useEffect(() => {
     const now = Date.now()
@@ -25,7 +26,7 @@ export default function WannaCryScreen() {
   }, [])
 
   return (
-    <FullscreenPrank sound="alarm" exitMessage="FILES RESTORED - IT WAS A PRANK!" className="cursor-default bg-[#1a0505] font-win9x">
+    <FullscreenPrank sound="alarm" exitMessage={custom.drill ? DRILL_EXIT : "FILES RESTORED - IT WAS A PRANK!"} className="cursor-default bg-[#1a0505] font-win9x">
       {/* Desktop wallpaper (@WanaDecryptor@.bmp) */}
       <div className="absolute inset-0 bg-gradient-to-b from-[#2a0808] via-[#160303] to-black">
         <div className="absolute left-6 top-6 max-w-[520px] text-[15px] leading-snug text-[#ff4d4d]">
@@ -95,6 +96,7 @@ export default function WannaCryScreen() {
               <h1 className="text-[20px] font-bold text-white">Ooops, your files have been encrypted!</h1>
               <span className="border border-[#808080] bg-white px-2 py-0.5 text-[12px] text-black">English ▾</span>
             </div>
+            {custom.text && <p className="mb-2 text-[14px] font-bold text-[#f5d142]">{custom.text}</p>}
 
             <div className="h-[300px] overflow-hidden border border-[#808080] bg-white p-3 text-[12.5px] leading-snug text-black">
               <p className="mb-2 text-[14px] font-bold">What Happened to My Computer?</p>

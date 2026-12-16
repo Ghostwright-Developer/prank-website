@@ -6,6 +6,7 @@ import { trackPrank } from "@/lib/track"
 import { useRouter } from "next/navigation"
 import { LinkCopier } from "@/components/link-copier"
 import { unlockAudio } from "@/lib/sfx"
+import { CUSTOM_TEXT_SCREENS, cleanCustomText } from "@/components/prank-kit"
 import { Copy, Play, Share2, X } from "lucide-react"
 
 interface Props {
@@ -27,6 +28,8 @@ export function SetupDialog({ slug, name, blurb, onClose }: Props) {
   const router = useRouter()
   const [delay, setDelay] = useState(30)
   const [sound, setSound] = useState(true)
+  const [message, setMessage] = useState("")
+  const canText = CUSTOM_TEXT_SCREENS.includes(slug)
   const [linkBar, setLinkBar] = useState(false)
   const [armed, setArmed] = useState<number | null>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -35,6 +38,7 @@ export function SetupDialog({ slug, name, blurb, onClose }: Props) {
   const path = () => {
     const q = new URLSearchParams()
     if (!sound) q.set("s", "0")
+    if (canText && cleanCustomText(message)) q.set("t", cleanCustomText(message))
     const qs = q.toString()
     return `/screens/${slug}${qs ? `?${qs}` : ""}`
   }
@@ -42,6 +46,7 @@ export function SetupDialog({ slug, name, blurb, onClose }: Props) {
     const q = new URLSearchParams()
     if (withDelay && delay > 0) q.set("d", String(delay))
     if (!sound) q.set("s", "0")
+    if (canText && cleanCustomText(message)) q.set("t", cleanCustomText(message))
     const qs = q.toString()
     return `${location.origin}/screens/${slug}${qs ? `?${qs}` : ""}`
   }
@@ -118,6 +123,13 @@ export function SetupDialog({ slug, name, blurb, onClose }: Props) {
 
         <div className="mb-6 space-y-3">
           <p className="rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-2 text-xs text-amber-100">Tip: unplug any extra monitors first. A second screen still showing the normal desktop gives the prank away.</p>
+          {canText && (
+            <label className="block text-sm text-zinc-200">
+              <span className="font-semibold">Your own message on the screen <span className="font-normal text-zinc-400">(optional)</span></span>
+              <input value={message} onChange={(e) => setMessage(e.target.value)} maxLength={60} placeholder="e.g. Nice try, Dave" className="mt-1.5 h-10 w-full rounded-lg border border-zinc-600 bg-zinc-800 px-3 text-base text-white outline-none placeholder:text-zinc-500 focus:border-cyan-400" />
+              <span className="mt-1 block text-xs text-zinc-400">Short text only. Links, email addresses and phone numbers are removed.</span>
+            </label>
+          )}
           <label className="flex cursor-pointer items-start gap-3 text-sm text-zinc-200">
             <input type="checkbox" checked={sound} onChange={(e) => setSound(e.target.checked)} className="mt-1 h-4 w-4 accent-cyan-400" />
             <span>Play sound effects<span className="block text-xs text-zinc-400">Beeps, alarms and error dings that match the screen.</span></span>
