@@ -423,10 +423,10 @@ export const CATEGORIES: Category[] = [
     slug: "ransomware", name: "Fake Ransomware", shortName: "Ransomware",
     icon: "Skull", color: "from-red-500 to-pink-600", gridColor: "rgba(239,68,68,0.05)",
     cardBlurb: "CryptoLocker, WannaCry, Petya, Locky, BadRabbit & FBI Warning",
-    title: "Fake Ransomware Prank Screens (WannaCry & More)",
-    description: "Harmless fake ransomware screens: CryptoLocker, WannaCry, Petya, Locky, Bad Rabbit and the FBI warning. Nothing is encrypted. Free prank links.",
+    title: "Fake Ransomware Prank Screens to Send a Friend (WannaCry, CryptoLocker & More)",
+    description: "Fake ransomware prank screens you can send as a link: CryptoLocker, WannaCry, Petya, Locky, Bad Rabbit and the FBI warning. Fullscreen, scary and completely harmless. Nothing is encrypted.",
     intro: "Famous ransomware, rebuilt as harmless browser pranks. No file is ever encrypted or touched. They also make good security-awareness demos.",
-    keywords: ["fake ransomware", "ransomware prank", "fake wannacry", "fake cryptolocker", "fake petya", "fake fbi warning"],
+    keywords: ["fake ransomware", "ransomware prank", "fake ransomware screen prank", "fake ransom note", "fake wannacry", "fake cryptolocker", "fake petya", "fake fbi warning", "prank a friend with fake ransomware"],
   },
   {
     slug: "hacker", name: "Hacker Attacks", shortName: "Hacker",

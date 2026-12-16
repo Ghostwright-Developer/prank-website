@@ -567,10 +567,12 @@ export const CATEGORY_GUIDES: Record<CategorySlug, CategoryGuide> = {
     about: [
       "Ransomware notes became part of popular culture after outbreaks like WannaCry and Petya. This collection recreates the look of several well-known examples as harmless web pages, complete with countdown timers and payment instructions that go nowhere.",
       "These are the most alarming screens on the site, so they suit friends who enjoy a scare and colleagues who work in IT or security. They also make a useful teaching moment: afterwards, you can talk about backups and why you should not open unknown attachments.",
-      "Nothing is encrypted and no files are touched. Pressing Esc or Q closes the screen and returns to the site.",
+      "A short history of the screens. CryptoLocker (2013) set the template: a countdown clock, a payment deadline and a threat that the key would be destroyed. Locky (2016) arrived by email attachment and renamed victims' files. Petya and NotPetya (2016 and 2017) replaced the start-up screen with a red skull and a fake disk check. WannaCry (2017) hit hospitals and companies worldwide with its red lock and three-day timer. Bad Rabbit (2017) used a plain red-on-black text note. Before all of them, police-lock scams claimed a government agency had frozen your PC, which is what the FBI Warning screen copies.",
+      "Nothing is encrypted and no files are touched. Pressing Esc or Q closes the screen and returns to the site. You send the prank as a link, so you do not need physical access to anyone's computer.",
     ],
     tips: [
       "Do not use these on someone who has recently had a real security incident.",
+      "Pick the screen for the person: CryptoLocker for anyone who has heard of ransomware, WannaCry for IT people, Petya for the dramatic effect.",
       "Reveal the prank within a minute or two.",
       "Combine the scare with a short chat about backups.",
       "Skip the FBI warning for people who might take it seriously.",
@@ -579,6 +581,10 @@ export const CATEGORY_GUIDES: Record<CategorySlug, CategoryGuide> = {
       { question: "Is this real ransomware?", answer: "No. It is an image-and-text page that runs in the browser. It has no ability to encrypt or access files." },
       { question: "Can I accept payment through it?", answer: "There is no payment system. The wallet address and buttons are decoration." },
       { question: "How do I stop it?", answer: "Press Esc or Q, or simply close the tab or browser." },
+      { question: "Is it safe to send to a friend?", answer: "Yes for the computer: the page cannot encrypt, download or read anything. Choose the person carefully, because the screens are meant to look alarming. Avoid anyone who has had a real attack, and tell them it is a prank soon after." },
+      { question: "Does the phone number or wallet address work?", answer: "No. Every number and wallet address is made up, so nobody can be called or paid." },
+      { question: "Can I use these for security training?", answer: "They make a useful demo of what ransomware looks like. If you use them on staff, clear it with HR or management first, because a surprise fake attack can upset people." },
+      { question: "Which ransomware prank looks the most real?", answer: "WannaCry and CryptoLocker are the most recognised. Petya is the most dramatic." },
     ],
   },
   hacker: {
