@@ -313,6 +313,18 @@ export const GUIDES: Record<string, Guide> = {
     "People who open too many email attachments, as a gentle reminder.",
     "Use it as a teaching moment about not opening unknown attachments.",
   ),
+  jigsaw: g(
+    "A black-and-red screen with a large countdown, a growing list of files marked as deleted and a payment prompt.",
+    "The Jigsaw ransomware of 2016 threatened to delete files one at a time until the ransom was paid, which made the countdown feel personal.",
+    "Friends who save everything on their computer.",
+    "A new file name appears every few seconds, so let it run long enough for the list to grow.",
+  ),
+  "ransom-note": g(
+    "A Notepad window containing a ransom note, with a personal ID, a deadline and instructions not to rename or move any files.",
+    "Modern ransomware often leaves a plain text note in every folder instead of a flashy screen. The style is quieter, which makes it feel more real.",
+    "Colleagues in IT, who will recognise the wording.",
+    "It looks like an ordinary window, so it works well on a work-style desktop.",
+  ),
   "bad-rabbit": g(
     "A red-on-black screen in the style of Bad Rabbit with the 'Oops! Your files are no longer accessible' text and a ransom prompt.",
     "Bad Rabbit appeared in 2017 and displayed a stark red-on-black note. The stark design translates well to a prank screen.",

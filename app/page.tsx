@@ -290,7 +290,8 @@ export default function Home() {
               <kbd className="rounded bg-zinc-800 px-1.5 py-0.5 text-xs text-zinc-400 font-mono">Q</kbd> to exit any prank.
             </p>
             <p className="mt-4 text-zinc-500">
-              <Link prefetch={false} href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link>
+              <Link prefetch={false} href="/send-a-prank" className="hover:text-cyan-400 transition-colors">Prank a friend with a link</Link>
+              {" · "}<Link prefetch={false} href="/contact" className="hover:text-cyan-400 transition-colors">Contact</Link>
               {" · "}<Link prefetch={false} href="/privacy" className="hover:text-cyan-400 transition-colors">Privacy</Link>
               <CookieSettingsLink className="hover:text-cyan-400 transition-colors before:content-[' · ']" />
               {" · "}&copy; {new Date().getFullYear()} {SITE_NAME}
