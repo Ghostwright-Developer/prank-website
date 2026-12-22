@@ -29,6 +29,7 @@ export type PrankAction =
   | "prank_share_attempt" | "prank_link_copy" | "prank_error"
   | "prank_env" | "prank_permission" | "prank_milestone" | "prank_launch_click" | "prank_setup_start"
   | "support_click" | "support_popup" | "search_miss" | "surprise_click"
+  | "reveal_shown" | "reveal_send_click"
 
 export interface PrankDetails {
   prank_name: string

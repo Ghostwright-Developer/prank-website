@@ -18,6 +18,9 @@ const QUIET_MS = 30 * 24 * 3600 * 1000
 const PILL_QUIET_MS = 14 * 24 * 3600 * 1000
 const PILL_SHOWN_KEY = "pranksims:pill-shown"
 const PILL_DELAY_MS = 35000
+const ENTRY_KEY = "pranksims:entry"
+/** Referrers that mean a person opened a link someone sent them, not that they were browsing. Empty means a message app or a typed address. */
+const MESSAGE_REFERRERS = /whatsapp|t\.me|telegram|messenger|facebook\.com\/messages|instagram|discord|slack|outlook|mail\.|gmail|snapchat|signal|sms/i
 const VISIBLE_MS = 2200
 const FADE_MS = 700
 
@@ -35,8 +38,17 @@ export function ExitNotice() {
   const [fading, setFading] = useState(false)
   const [support, setSupport] = useState(false)
   const [pill, setPill] = useState(false)
+  const [victim, setVictim] = useState(false)
 
   useEffect(() => {
+    // First page of the visit: did they land straight on a prank screen from a message (so they were probably pranked)?
+    try {
+      if (!sessionStorage.getItem(ENTRY_KEY)) {
+        const ref = document.referrer
+        const fromMessage = ref === "" || MESSAGE_REFERRERS.test(ref)
+        sessionStorage.setItem(ENTRY_KEY, pathname.startsWith("/screens/") && fromMessage ? "victim" : "site")
+      }
+    } catch { /* ignore */ }
     if (pathname.startsWith("/screens/")) {
       setMessage(null)
       setLast(null)
@@ -44,7 +56,15 @@ export function ExitNotice() {
     }
     try {
       const l = sessionStorage.getItem(LAST_SCREEN_KEY)
-      if (l) { sessionStorage.removeItem(LAST_SCREEN_KEY); if (SCREENS.some((x) => x.slug === l)) setLast(l) }
+      if (l) {
+        sessionStorage.removeItem(LAST_SCREEN_KEY)
+        if (SCREENS.some((x) => x.slug === l)) {
+          const v = sessionStorage.getItem(ENTRY_KEY) === "victim"
+          setLast(l)
+          setVictim(v)
+          trackPrank("reveal_shown", { prank_name: l, placement: v ? "victim" : "sender" })
+        }
+      }
       // Ask for support politely: only on the second return from a prank in a visit, once per visit,
       // and never again for a month once it was dismissed or used.
       if (l) {
@@ -137,10 +157,10 @@ export function ExitNotice() {
       <style>{`@keyframes pk-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}`}</style>
       <div className="cyv cy-card relative w-full max-w-xl rounded-2xl border border-cyan-400/50 bg-zinc-900/95 p-5 shadow-[0_0_40px_rgba(34,211,238,.2)] backdrop-blur">
         <button onClick={() => setLast(null)} aria-label="Dismiss" className="absolute right-3 top-3 rounded p-1 text-zinc-400 hover:bg-zinc-800 hover:text-white"><X className="h-4 w-4" /></button>
-        <p className="text-lg font-bold text-white">That was fun. Now send it to someone.</p>
-        <p className="mt-1 text-sm text-zinc-300">One tap sends “{lastScreen.name}” by text, WhatsApp, email or a copied link. The message does not give it away.</p>
+        <p className="text-lg font-bold text-white">{victim ? "You just got pranked. Your turn." : "That was fun. Now send it to someone."}</p>
+        <p className="mt-1 text-sm text-zinc-300">{victim ? `Send “${lastScreen.name}” to a friend and watch their face. One tap, and the message does not give it away.` : `One tap sends “${lastScreen.name}” by text, WhatsApp, email or a copied link. The message does not give it away.`}</p>
         <div className="mt-4 flex flex-wrap gap-3">
-          <button onClick={() => setSharing(true)} className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 font-bold text-zinc-950 hover:bg-cyan-300"><Send className="h-4 w-4" /> Send this prank</button>
+          <button onClick={() => { trackPrank("reveal_send_click", { prank_name: lastScreen.slug, placement: victim ? "victim" : "sender" }); setSharing(true) }} className="inline-flex items-center gap-2 rounded-xl bg-cyan-400 px-5 py-2.5 font-bold text-zinc-950 hover:bg-cyan-300"><Send className="h-4 w-4" /> {victim ? "Prank them back" : "Send this prank"}</button>
           <button onClick={another} className="inline-flex items-center gap-2 rounded-xl border border-zinc-500 bg-zinc-800 px-5 py-2.5 font-medium text-white hover:border-zinc-300"><Shuffle className="h-4 w-4" /> Try another</button>
           <SupportLink size="sm" label="Buy me a prank" className="px-5 py-2.5" placement="post_prank" />
         </div>
